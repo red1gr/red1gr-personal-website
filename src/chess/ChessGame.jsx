@@ -61,7 +61,7 @@ export default function ChessGame({ avatar, open, onClose }) {
   };
 
   const { ready, broken } = useEngine({
-    enabled: on,
+    enabled: true, // start downloading as soon as the board opens, ahead of Start game
     game,
     gameId,
     fen,
@@ -144,7 +144,7 @@ export default function ChessGame({ avatar, open, onClose }) {
     setVersion((v) => v + 1);
   };
 
-  const myTurn = ready && !over && !promo && game.turn() === me;
+  const myTurn = on && ready && !over && !promo && game.turn() === me;
   const targets = sel ? game.moves({ square: sel, verbose: true }) : [];
   const tryMove = (to) => {
     const m = targets.find((t) => t.to === to);

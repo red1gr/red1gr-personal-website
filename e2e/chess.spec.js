@@ -7,7 +7,9 @@ test("Stockfish answers a move", async ({ page }) => {
   page.on("pageerror", (e) => errors.push(e.message));
 
   await page.goto("/");
+  const engine = page.waitForRequest(/stockfish.*\.wasm$/);
   await page.getByRole("button", { name: "Play chess with me" }).click();
+  await engine; // requested before Start game is pressed
   await page.getByRole("button", { name: "Start game" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Your move." })).toBeVisible();
 
