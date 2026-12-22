@@ -1,5 +1,5 @@
 {
-  "name": "red1gr.dev",
+  "name": "red1gr-personal-website",
   "private": true,
   "version": "1.0.0",
   "description": "Personal page with live Discord presence and GitHub activity.",
@@ -8,10 +8,10 @@
   "homepage": "https://red1gr.dev",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/red1gr/red1gr.dev.git"
+    "url": "git+https://github.com/red1gr/red1gr-personal-website.git"
   },
   "bugs": {
-    "url": "https://github.com/red1gr/red1gr.dev/issues"
+    "url": "https://github.com/red1gr/red1gr-personal-website/issues"
   },
   "type": "module",
   "engines": {
