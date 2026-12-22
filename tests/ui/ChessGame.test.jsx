@@ -50,6 +50,12 @@ function reachPromotion() {
   play("h7", "g8");
 }
 
+test("the board does nothing before Start game, even with the engine loaded", () => {
+  render(<ChessGame open onClose={() => {}} />);
+  play("e2", "e4");
+  expect(square("e2").getAttribute("aria-label")).toBe("e2 white pawn");
+});
+
 test("announces the engine's move and takes a move back", () => {
   start();
   play("e2", "e4");
