@@ -41,7 +41,8 @@ npm run dev   # http://localhost:5173
 | `npm run dev`     | Dev server with hot reload              |
 | `npm run build`   | Production build in `dist/`             |
 | `npm run preview` | Serve the production build              |
-| `npm test`        | Unit tests (Node test runner)           |
+| `npm test`        | Unit and component tests |
+| `npm run test:e2e` | Browser test (first run `npx playwright install chromium`) |
 | `npm run lint`    | Lint with oxlint                        |
 | `npm run format`  | Format with Prettier                    |
 | `npm run check`   | Everything CI runs: format, lint, test, build |
