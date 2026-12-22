@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="public/og.png" alt="red1gr.dev" width="600" />
+<img src="public/og.png" alt="red1gr-personal-website" width="600" />
 
 # red1gr.dev
 
 A minimal personal page with live Discord presence, GitHub activity and a chess game against Stockfish.
 
-[![CI](https://github.com/red1gr/red1gr.dev/actions/workflows/ci.yml/badge.svg)](https://github.com/red1gr/red1gr.dev/actions/workflows/ci.yml)
+[![CI](https://github.com/red1gr/red1gr.dev/actions/workflows/ci.yml/badge.svg)](https://github.com/red1gr/red1gr-personal-website/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **[red1gr.dev](https://red1gr.dev)** · React 19 · Vite 8 · No backend
@@ -28,8 +28,8 @@ A minimal personal page with live Discord presence, GitHub activity and a chess 
 Requires Node 20.19+ or 22.12+ (see [`.nvmrc`](.nvmrc)).
 
 ```bash
-git clone https://github.com/red1gr/red1gr.dev.git
-cd red1gr.dev
+git clone https://github.com/red1gr/red1gr-personal-website.git
+cd red1gr-personal-website
 npm install
 npm run dev   # http://localhost:5173
 ```
