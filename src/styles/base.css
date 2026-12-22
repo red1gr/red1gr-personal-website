@@ -1,0 +1,45 @@
+/* Theme tokens. Dark is the default; the sidebar toggle sets data-theme. */
+:root {
+  --bg: #000;
+  --surface: #000;
+  --ink: #fff;
+  --mute: #a1a1a1;
+  --accent: #fff;
+  --track: #262626;
+  --font-body: Figtree, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #fff;
+  --surface: #fff;
+  --ink: #111;
+  --mute: #666;
+  --accent: #111;
+  --track: #e5e5e5;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+}

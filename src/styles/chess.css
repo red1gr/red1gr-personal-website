@@ -1,0 +1,406 @@
+/* Chess: a full-screen panel that never scrolls. */
+.ch {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px calc(88px + env(safe-area-inset-bottom, 0px));
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.ch[hidden] {
+  display: none;
+}
+
+.ch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ch-head h2 {
+  font: 800 clamp(1.4rem, 4vw, 2rem) var(--font-display);
+}
+
+.ch-close {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--mute);
+  cursor: pointer;
+}
+
+.ch-close:hover,
+.ch-close:focus-visible {
+  background: var(--track);
+  color: var(--ink);
+}
+
+.ch-close .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.ch-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.ch-main {
+  flex: none;
+  width: min(100%, 560px, calc(100dvh - 400px));
+  min-width: 220px;
+  max-width: 560px;
+  container-type: inline-size;
+}
+
+.ch-panel {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(100%, 560px);
+}
+
+.ch-panel p {
+  text-align: center;
+}
+
+/* players and clocks */
+.ch-player {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.ch-player img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.ch-taken {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 1rem;
+}
+
+.ch-player time {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--track);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ch-player time.live {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* board */
+.ch-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  aspect-ratio: 1;
+  user-select: none;
+  touch-action: none;
+}
+
+.ch-board > button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  color: #333;
+  font-size: 9.5cqw;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ch-board .light {
+  background: #e8e8e4;
+}
+
+.ch-board .dark {
+  background: #7d8794;
+}
+
+.ch-board .light.mark {
+  background: #f3e58a;
+}
+
+.ch-board .dark.mark {
+  background: #c4b552;
+}
+
+.ch-board .check {
+  background: #e0605a;
+}
+
+.ch-board .dot::after {
+  content: "";
+  position: absolute;
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: #0004;
+}
+
+.ch-board .take::after {
+  content: "";
+  position: absolute;
+  inset: 3%;
+  border: 4px solid #0005;
+  border-radius: 50%;
+}
+
+.ch-board small {
+  position: absolute;
+  font-size: clamp(0.5rem, 2.4cqw, 0.65rem);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.ch-board .rank {
+  top: 2px;
+  left: 3px;
+}
+
+.ch-board .file {
+  bottom: 2px;
+  right: 3px;
+}
+
+/* pieces are text glyphs */
+.pc {
+  font-family: "Segoe UI Symbol", "DejaVu Sans", sans-serif;
+  pointer-events: none;
+}
+
+.pc-w {
+  color: #fff;
+  text-shadow:
+    -1px 0 #222,
+    1px 0 #222,
+    0 -1px #222,
+    0 1px #222;
+}
+
+.pc-b {
+  color: #171717;
+  text-shadow: 0 0 2px #fff8;
+}
+
+.ch-ghost {
+  position: fixed;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  font-size: 3rem;
+  pointer-events: none;
+}
+
+.ch-promo {
+  position: absolute;
+  inset: 40% 15%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #fff;
+  border: 2px solid #222;
+  border-radius: 10px;
+}
+
+.ch-promo button {
+  border: 0;
+  background: none;
+  font-size: 10cqw;
+  cursor: pointer;
+}
+
+/* controls */
+.ch-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.ch-actions button,
+.ch-go {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--track);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 0.9rem var(--font-body);
+  cursor: pointer;
+}
+
+.ch-actions button {
+  padding: 8px 6px;
+  font-size: 0.8rem;
+}
+
+.ch-go {
+  align-self: center;
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.ch button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* choose your side */
+.ch-side {
+  display: grid;
+  gap: 8px;
+}
+
+.ch-side > span {
+  color: var(--mute);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ch-pick {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.ch-pick button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  border: 1px solid var(--track);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 0.85rem var(--font-body);
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    transform 0.15s;
+}
+
+.ch-pick button:hover {
+  border-color: var(--mute);
+  transform: translateY(-1px);
+}
+
+.ch-pick button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--track);
+}
+
+.ch-pick i {
+  font-style: normal;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.ch-pick .k-w {
+  color: #fff;
+  -webkit-text-stroke: 1px #111;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+}
+
+.ch-pick .k-b {
+  color: #111;
+  -webkit-text-stroke: 1px #888;
+}
+
+.ch-pick .k-r {
+  background: linear-gradient(90deg, #fff 50%, #111 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px #888;
+}
+
+/* move list, wide screens only */
+.ch-moves {
+  display: none;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 0;
+  list-style-position: inside;
+  font-variant-numeric: tabular-nums;
+}
+
+.ch-moves li span {
+  display: inline-block;
+  width: 72px;
+  padding-left: 8px;
+}
+
+@media (min-width: 800px) {
+  .ch {
+    padding: 20px 32px 20px 100px;
+  }
+
+  .ch-wrap {
+    flex-direction: row;
+    gap: 40px;
+  }
+
+  .ch-main {
+    width: min(560px, 100%, calc(100dvh - 170px));
+  }
+
+  .ch-panel {
+    align-self: center;
+    width: 260px;
+    min-height: 0;
+    max-height: 100%;
+  }
+
+  .ch-panel p {
+    text-align: left;
+  }
+
+  .ch-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ch-actions button {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+
+  .ch-go {
+    align-self: stretch;
+  }
+
+  .ch-moves {
+    display: block;
+    max-height: min(260px, 35dvh);
+  }
+}
