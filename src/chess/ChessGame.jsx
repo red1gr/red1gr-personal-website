@@ -208,8 +208,7 @@ export default function ChessGame({ avatar, open, onClose }) {
   };
 
   const moved = last && last.color !== me ? `${NAME} ${describe(last)}. ` : "";
-  const turnText =
-    game.turn() === me ? (game.inCheck() ? "You're in check." : "Your move.") : `${NAME} is thinking…`;
+  const turnText = game.turn() === me ? (game.inCheck() ? "You're in check." : "Your move.") : `${NAME} is thinking…`;
 
   const player = (color) => (
     <PlayerBar
