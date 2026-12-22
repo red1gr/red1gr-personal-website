@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="public/og.png" alt="red1gr-personal-website" width="600" />
-
 # red1gr.dev
 
 A minimal personal page with live Discord presence, GitHub activity and a chess game against Stockfish.
