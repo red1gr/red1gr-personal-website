@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
-import { START_SECONDS } from "./rules.js";
-
-const fresh = (id) => ({ id, w: START_SECONDS, b: START_SECONDS });
+import { fresh, spend } from "./clock.js";
 
 export function useClock(side, gameId) {
   const [time, setTime] = useState(() => fresh(gameId));
@@ -13,10 +11,7 @@ export function useClock(side, gameId) {
       const now = Date.now();
       const passed = (now - last) / 1000;
       last = now;
-      setTime((t) => {
-        const current = t.id === gameId ? t : fresh(gameId);
-        return { ...current, [side]: Math.max(0, current[side] - passed) };
-      });
+      setTime((t) => spend(t, gameId, side, passed));
     };
     const timer = setInterval(tick, 250);
     return () => {

@@ -6,7 +6,7 @@
 
 A minimal personal page with live Discord presence, GitHub activity and a chess game against Stockfish.
 
-[![CI](https://github.com/red1gr/red1gr.dev/actions/workflows/ci.yml/badge.svg)](https://github.com/red1gr/red1gr-personal-website/actions/workflows/ci.yml)
+[![CI](https://github.com/red1gr/red1gr-personal-website/actions/workflows/ci.yml/badge.svg)](https://github.com/red1gr/red1gr-personal-website/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **[red1gr.dev](https://red1gr.dev)** · React 19 · Vite 8 · No backend

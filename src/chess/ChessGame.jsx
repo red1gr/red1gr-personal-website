@@ -3,7 +3,7 @@ import { Chess } from "chess.js";
 import { playSound, unlockSound } from "./sound.js";
 import { useClock } from "./useClock.js";
 import { useEngine } from "./useEngine.js";
-import { NAMES, result } from "./rules.js";
+import { NAMES, canMate, describe, neighbor, result } from "./rules.js";
 import MoveList from "./MoveList.jsx";
 import Piece from "./Piece.jsx";
 import PlayerBar from "./PlayerBar.jsx";
@@ -24,6 +24,8 @@ export default function ChessGame({ avatar, open, onClose }) {
   const [drag, setDrag] = useState(null);
   const [resigned, setResigned] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [cursor, setCursor] = useState(null); // the one square that Tab reaches
+  const board = useRef(null);
   const heard = useRef(0);
   const closeButton = useRef(null);
 
@@ -32,14 +34,18 @@ export default function ChessGame({ avatar, open, onClose }) {
 
   const [running, setRunning] = useState(null);
   const time = useClock(running, gameId);
-  const flagged =
-    time[me] === 0
-      ? `You ran out of time. ${NAME} wins.`
-      : time.w === 0 || time.b === 0
-        ? `${NAME} ran out of time. You win!`
-        : "";
+  const loser = time.w === 0 ? "w" : time.b === 0 ? "b" : null;
+  const flagged = !loser
+    ? ""
+    : !canMate(game, loser === "w" ? "b" : "w")
+      ? "Draw: time ran out, but there's not enough material to mate."
+      : loser === me
+        ? `You ran out of time. ${NAME} wins.`
+        : `${NAME} ran out of time. You win!`;
   const ended = resigned ? `You resigned. ${NAME} wins.` : flagged;
   const over = ended || result(game, me);
+
+  const focusSquare = (sq) => board.current?.querySelector(`[data-sq="${sq}"]`)?.focus();
 
   const clearSelection = () => {
     setSel(null);
@@ -95,8 +101,10 @@ export default function ChessGame({ avatar, open, onClose }) {
     if (!open) return;
     const esc = (e) => {
       if (e.key !== "Escape") return;
-      if (promo) clearSelection();
-      else onClose();
+      if (promo) {
+        focusSquare(promo.from);
+        clearSelection();
+      } else onClose();
     };
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
@@ -112,6 +120,7 @@ export default function ChessGame({ avatar, open, onClose }) {
     setMe(color);
     setFlip(color === "b");
     setResigned(false);
+    setCursor(null);
     clearSelection();
   };
 
@@ -182,6 +191,25 @@ export default function ChessGame({ avatar, open, onClose }) {
   }
   const last = history.at(-1);
   const bottom = flip ? "b" : "w";
+  const tabSquare = cursor ?? (me === "w" ? "e2" : "e7");
+
+  const arrows = (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return; // leave browser shortcuts alone
+    const from = e.target.dataset.sq;
+    const to = from && neighbor(from, e.key, flip);
+    if (!to) return;
+    e.preventDefault();
+    focusSquare(to);
+  };
+
+  const promote = (type) => {
+    focusSquare(promo.to);
+    play({ ...promo, promotion: type });
+  };
+
+  const moved = last && last.color !== me ? `${NAME} ${describe(last)}. ` : "";
+  const turnText =
+    game.turn() === me ? (game.inCheck() ? "You're in check." : "Your move.") : `${NAME} is thinking…`;
 
   const player = (color) => (
     <PlayerBar
@@ -200,7 +228,7 @@ export default function ChessGame({ avatar, open, onClose }) {
       ? "10 minutes each. White moves first."
       : !ready
         ? "Loading engine…"
-        : over || (game.turn() === me ? (game.inCheck() ? "You're in check." : "Your move.") : `${NAME} is thinking…`);
+        : moved + (over || turnText);
 
   return (
     <section className={`ch${open ? " open" : ""}`} id="chess" aria-labelledby="ch-title" hidden={!open}>
@@ -213,7 +241,13 @@ export default function ChessGame({ avatar, open, onClose }) {
       <div className="ch-wrap">
         <div className="ch-main">
           {player(bottom === "w" ? "b" : "w")}
-          <div className="ch-board">
+          <div
+            className="ch-board"
+            ref={board}
+            role="group"
+            aria-label="Chess board. Use the arrow keys to move between squares."
+            onKeyDown={arrows}
+          >
             {ranks.map((r, y) =>
               files.map((f, x) => {
                 const sq = f + r;
@@ -229,6 +263,8 @@ export default function ChessGame({ avatar, open, onClose }) {
                     type="button"
                     key={sq}
                     data-sq={sq}
+                    tabIndex={sq === tabSquare ? 0 : -1}
+                    onFocus={() => setCursor(sq)}
                     className={cls.filter(Boolean).join(" ")}
                     aria-label={p ? `${sq} ${p.color === "w" ? "white" : "black"} ${NAMES[p.type]}` : sq}
                     onPointerDown={(e) => down(e, sq)}
@@ -248,7 +284,7 @@ export default function ChessGame({ avatar, open, onClose }) {
             {promo && !over && (
               <div className="ch-promo" role="dialog" aria-label="Choose a promotion piece">
                 {["q", "r", "b", "n"].map((t) => (
-                  <button type="button" key={t} aria-label={NAMES[t]} onClick={() => play({ ...promo, promotion: t })}>
+                  <button type="button" key={t} autoFocus={t === "q"} aria-label={NAMES[t]} onClick={() => promote(t)}>
                     <Piece type={t} color={me} />
                   </button>
                 ))}

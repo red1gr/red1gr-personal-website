@@ -22,7 +22,7 @@ async function loadPresence(signal) {
 }
 
 export default function App() {
-  const { data, error } = usePolling(loadPresence, 15000);
+  const { data, error, stale } = usePolling(loadPresence, 15000, 60000);
   const [imgReady, setImgReady] = useState(false);
   const [failedSrc, setFailedSrc] = useState(null);
   const [chessOpen, setChessOpen] = useState(false);
@@ -41,8 +41,8 @@ export default function App() {
   }, [chessOpen]);
 
   const user = data?.discord_user;
-  const status = data?.discord_status ?? "offline";
-  const spotify = data?.listening_to_spotify ? data.spotify : null;
+  const status = (!stale && data?.discord_status) || "offline";
+  const spotify = !stale && data?.listening_to_spotify ? data.spotify : null;
   const src = avatarUrl(user);
   const avatar = imgReady ? src.replace("size=512", "size=128") : null;
 
@@ -66,7 +66,7 @@ export default function App() {
                 onError={() => setFailedSrc(src)}
               />
             )}
-            {imgReady && <StatusBadge status={status} />}
+            {imgReady && !stale && <StatusBadge status={status} />}
           </div>
           <h1>{NAME}</h1>
           <p className="msg" role="status">
